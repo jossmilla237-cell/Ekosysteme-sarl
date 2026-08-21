@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mon espace | Ekosystème SARL</title>
+<meta name="description" content="Votre espace personnel Ekosystème SARL."/>
+<meta property="og:title" content="Mon espace | Ekosystème SARL"/>
+<meta property="og:description" content="Votre espace personnel Ekosystème SARL."/>
+<meta property="og:type" content="website"/>
+<meta name="robots" content="index, follow"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B3D2E'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23B8F2D9'%3EE%3C/text%3E%3C/svg%3E"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#0B3D2E",
+        "primary-container": "#0F4A38",
+        "on-primary": "#FFFFFF",
+        "on-primary-container": "#A8D9C5",
+        "primary-fixed": "#B8F2D9",
+        "on-primary-fixed-variant": "#0B3D2E",
+        "primary-fixed-dim": "#93D9BB",
+        "accent": "#C9922B",
+        "on-accent": "#20160A",
+        "background": "#F7F6F2",
+        "surface": "#FFFFFF",
+        "surface-container": "#EFEEE8",
+        "surface-container-lowest": "#FFFFFF",
+        "surface-container-high": "#E7E5DD",
+        "on-surface": "#1C2420",
+        "on-surface-variant": "#55605A",
+        "outline-variant": "#D8D6CC",
+        "error": "#B3261E",
+        "on-error": "#FFFFFF"
+      },
+      borderRadius: { DEFAULT: "0.375rem", lg: "0.5rem", xl: "1rem", full: "999px" },
+      spacing: { "gutter": "24px", "margin-mobile": "20px", "margin-desktop": "64px", "container-max": "1280px" },
+      fontFamily: { display: ["Sora", "sans-serif"], body: ["Inter", "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+  .hero-gradient {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(184,242,217,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(201,146,43,0.20) 0%, transparent 50%),
+      linear-gradient(160deg, #06261C 0%, #0B3D2E 55%, #0F4A38 100%);
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  :focus-visible { outline: 2px solid #C9922B; outline-offset: 2px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="config.js" defer></script>
+<script src="auth.js" defer></script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex flex-col pt-20" data-protected="true">
+<nav class="bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant fixed top-0 left-0 right-0 z-50 h-20">
+  <div class="max-w-container-max mx-auto h-full flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary-fixed text-2xl" style="font-variation-settings:'FILL' 1">eco</span>
+      </div>
+      <span class="font-display text-lg font-bold text-primary tracking-tight">Ekosystème</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body text-sm font-medium tracking-wide" href="index.html">Accueil</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body text-sm font-medium tracking-wide" href="immobilier.html">Immobilier</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body text-sm font-medium tracking-wide" href="nettoyage.html">Nettoyage</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body text-sm font-medium tracking-wide" href="demenagement.html">Déménagement</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body text-sm font-medium tracking-wide" href="partner-portal.html">Espace Partenaire</a>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div id="nav-auth-slot" class="flex items-center gap-2">
+        <a href="login.html" class="hidden sm:inline-block text-on-surface-variant hover:text-primary transition-colors font-body text-sm font-medium px-2">Se connecter</a>
+        <a href="register.html" class="hidden sm:inline-block border border-primary text-primary px-4 py-2.5 rounded font-body text-sm font-semibold hover:bg-primary hover:text-white transition-colors">S'enregistrer</a>
+      </div>
+      <a href="devis.html" class="bg-primary text-on-primary px-4 sm:px-5 py-2.5 rounded font-body text-sm font-semibold hover:bg-primary-container transition-colors shadow-sm">Devis</a>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow">
+
+<section class="py-20 px-margin-mobile md:px-margin-desktop">
+  <div class="max-w-2xl mx-auto">
+    <span class="inline-block font-body text-xs font-semibold tracking-widest uppercase text-accent bg-primary/5 border border-primary/15 rounded-full px-4 py-1.5 mb-6">Mon espace</span>
+    <h1 class="font-display text-3xl font-bold text-primary mb-8">Bonjour, <span id="member-name">...</span></h1>
+    <div class="bg-surface border border-outline-variant rounded-xl p-8 space-y-5 mb-8">
+      <div class="flex justify-between border-b border-outline-variant pb-4">
+        <span class="font-body text-sm text-on-surface-variant">E-mail</span>
+        <span class="font-body text-sm text-on-surface font-medium" id="member-email">...</span>
+      </div>
+      <div class="flex justify-between border-b border-outline-variant pb-4">
+        <span class="font-body text-sm text-on-surface-variant">Téléphone</span>
+        <span class="font-body text-sm text-on-surface font-medium" id="member-phone">...</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="font-body text-sm text-on-surface-variant">Type de compte</span>
+        <span class="font-body text-sm text-on-surface font-medium" id="member-type">...</span>
+      </div>
+    </div>
+    <p class="font-body text-sm text-on-surface-variant mb-6">Le suivi de dossiers, factures et biens sera ajouté ici au fur et à mesure.</p>
+    <button id="dashboard-logout" type="button" class="border border-primary text-primary px-6 py-3 rounded font-display text-sm font-semibold hover:bg-primary hover:text-white transition-colors">Se déconnecter</button>
+  </div>
+</section>
+
+</main>
+<footer class="bg-primary text-white/90 w-full">
+  <div class="max-w-container-max mx-auto py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+    <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1">eco</span>
+        </div>
+        <span class="font-display text-lg font-bold text-white">Ekosystème</span>
+      </div>
+      <p class="font-body text-sm text-white/70">L'exigence et la confiance au service de votre patrimoine, à Douala.</p>
+    <div class="flex items-center gap-3 mt-4" id="social-icons">
+      <a href="#" data-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-on-accent flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-lg">chat</span>
+      </a>
+      <a href="#" data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-on-accent flex items-center justify-center transition-colors">
+        <span class="font-display text-sm font-bold">f</span>
+      </a>
+      <a href="#" data-social="tiktok1" target="_blank" rel="noopener" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-on-accent flex items-center justify-center transition-colors">
+        <span class="font-display text-xs font-bold">TT</span>
+      </a>
+    </div>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-body text-xs font-semibold text-accent uppercase tracking-wider mb-1">Services</h4>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="immobilier.html">Immobilier</a>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="nettoyage.html">Nettoyage</a>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="demenagement.html">Déménagement</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-body text-xs font-semibold text-accent uppercase tracking-wider mb-1">Entreprise</h4>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="contact.html">Contact</a>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="partner-portal.html">Espace Partenaire</a>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="login.html">Se connecter</a>
+      <a class="text-white/75 hover:text-accent transition-colors text-sm" href="register.html">S'enregistrer</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-body text-xs font-semibold text-accent uppercase tracking-wider mb-1">Contact</h4>
+      <p class="text-white/75 text-sm" id="footer-address">Douala, Cameroun</p>
+      <p class="text-white/75 text-sm" id="footer-email">contact@ekosysteme-sarl.com</p>
+      <p class="text-white/75 text-sm" id="footer-phone"></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 px-margin-mobile md:px-margin-desktop text-center text-white/50 text-xs font-body">
+    © 2026 Ekosystème SARL Service. Tous droits réservés.
+  </div>
+</footer>
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 group">
+  <div class="bg-primary text-white px-4 py-2.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm max-w-[220px] text-center pointer-events-none">
+    Discutez avec nous sur WhatsApp
+  </div>
+  <a href="#" id="whatsapp-float" target="_blank" rel="noopener" class="relative bg-accent text-on-accent w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Ouvrir WhatsApp">
+    <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">chat</span>
+  </a>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof SITE_CONFIG === "undefined") return;
+  var c = SITE_CONFIG;
+
+  var waHref = "https://wa.me/" + c.whatsappPrimary + "?text=" + encodeURIComponent(c.whatsappMessage);
+  var waFloat = document.getElementById("whatsapp-float");
+  if (waFloat) waFloat.href = waHref;
+
+  document.querySelectorAll('[data-social]').forEach(function (el) {
+    var key = el.getAttribute('data-social');
+    if (key === 'whatsapp') el.href = waHref;
+    if (key === 'facebook') el.href = c.social.facebookUrl;
+    if (key === 'tiktok1') el.href = c.social.tiktokAccounts[0].url;
+  });
+
+  var fe = document.getElementById("footer-email");
+  if (fe) fe.textContent = c.email;
+  var fa = document.getElementById("footer-address");
+  if (fa) fa.textContent = c.address;
+  var fp = document.getElementById("footer-phone");
+  if (fp) fp.textContent = c.phones[0].display;
+
+  // Contact page: full detail blocks
+  var callList = document.getElementById("call-list");
+  if (callList) {
+    callList.innerHTML = c.phones.map(function(p){
+      return '<a href="tel:+' + p.tel + '" class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-primary">call</span><span class="font-body text-sm">' + p.display + '</span></a>';
+    }).join("");
+  }
+  var waList = document.getElementById("wa-list");
+  if (waList) {
+    waList.innerHTML = c.phones.map(function(p){
+      var href = "https://wa.me/" + p.tel + "?text=" + encodeURIComponent(c.whatsappMessage);
+      return '<a href="' + href + '" target="_blank" rel="noopener" class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-primary">chat</span><span class="font-body text-sm">' + p.display + '</span></a>';
+    }).join("");
+  }
+  var tiktokList = document.getElementById("tiktok-list");
+  if (tiktokList) {
+    tiktokList.innerHTML = c.social.tiktokAccounts.map(function(t){
+      return '<a href="' + t.url + '" target="_blank" rel="noopener" class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors"><span class="font-display text-xs font-bold w-6 text-primary">TT</span><span class="font-body text-sm">' + t.label + '</span></a>';
+    }).join("");
+  }
+  var fbLink = document.getElementById("facebook-link");
+  if (fbLink) fbLink.href = c.social.facebookUrl;
+  var emailLink = document.getElementById("email-link");
+  if (emailLink) { emailLink.href = "mailto:" + c.email; emailLink.textContent = c.email; }
+  var addrText = document.getElementById("address-text");
+  if (addrText) addrText.textContent = c.address;
+
+  // Forms: wire to Formspree if configured, else fallback to mailto
+  function wireForm(formId, formspreeId, subjectPrefix) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    if (formspreeId && formspreeId.indexOf("VOTRE_ID") === -1) {
+      form.action = "https://formspree.io/f/" + formspreeId;
+      form.method = "POST";
+    } else {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = new FormData(form);
+        var lines = [];
+        data.forEach(function (value, key) { lines.push(key + ": " + value); });
+        var body = encodeURIComponent(lines.join("\n"));
+        var subject = encodeURIComponent(subjectPrefix + " — Ekosystème SARL");
+        window.location.href = "mailto:" + c.email + "?subject=" + subject + "&body=" + body;
+      });
+    }
+  }
+  wireForm("contact-form", c.formspree.contactFormId, "Nouvelle demande de contact");
+  var supaCfg = c.supabase || {};
+  var supaConfigured = supaCfg.url && supaCfg.url.indexOf("VOTRE_") === -1 && supaCfg.anonKey && supaCfg.anonKey.indexOf("VOTRE_") === -1;
+  if (!supaConfigured) {
+    wireForm("register-form", c.formspree.registerFormId, "Nouvelle demande d'inscription");
+  }
+  wireForm("service-form", c.formspree.serviceFormId, "Nouvelle demande de service");
+
+  // Property form: needs multipart (photos) — use Formspree fetch API if configured, else guide to WhatsApp
+  var propertyForm = document.getElementById("property-form");
+  if (propertyForm) {
+    var propId = c.formspree.propertyFormId;
+    var propConfigured = propId && propId.indexOf("VOTRE_") === -1;
+    propertyForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var photos = document.getElementById("p-photos");
+      if (photos && photos.files.length < 2) {
+        alert("Merci d'ajouter au moins 2 photos de votre bien.");
+        return;
+      }
+      if (propConfigured) {
+        var submitBtn = propertyForm.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours..."; }
+        try {
+          var res = await fetch("https://formspree.io/f/" + propId, {
+            method: "POST",
+            body: new FormData(propertyForm),
+            headers: { "Accept": "application/json" }
+          });
+          if (res.ok) {
+            propertyForm.classList.add("hidden");
+            var successBox = document.getElementById("property-success");
+            if (successBox) successBox.classList.remove("hidden");
+          } else {
+            alert("Erreur lors de l'envoi. Réessayez ou contactez-nous sur WhatsApp.");
+          }
+        } catch (err) {
+          alert("Erreur réseau. Réessayez ou contactez-nous sur WhatsApp.");
+        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Publier mon bien"; }
+      } else {
+        var waHref2 = "https://wa.me/" + c.whatsappPrimary + "?text=" + encodeURIComponent("Bonjour, je souhaite publier un bien (voir détails à suivre).");
+        window.open(waHref2, "_blank");
+      }
+    });
+  }
+
+  // Geolocation buttons (service + property forms)
+  function wireGeoloc(btnId, statusId, latId, lngId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var status = document.getElementById(statusId);
+      if (!navigator.geolocation) {
+        if (status) status.textContent = "La géolocalisation n'est pas supportée par ce navigateur.";
+        return;
+      }
+      if (status) status.textContent = "Localisation en cours...";
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          var lat = pos.coords.latitude.toFixed(6);
+          var lng = pos.coords.longitude.toFixed(6);
+          document.getElementById(latId).value = lat;
+          document.getElementById(lngId).value = lng;
+          if (status) status.textContent = "Position détectée : " + lat + ", " + lng;
+        },
+        function () {
+          if (status) status.textContent = "Position non disponible — vérifiez l'autorisation de localisation.";
+        }
+      );
+    });
+  }
+  wireGeoloc("geoloc-service-btn", "geoloc-service-status", "s-lat", "s-lng");
+  wireGeoloc("geoloc-property-btn", "geoloc-property-status", "p-lat", "p-lng");
+
+  var serviceWaLink = document.getElementById("service-whatsapp-link");
+  if (serviceWaLink) serviceWaLink.href = "https://wa.me/" + c.whatsappPrimary;
+});
+</script>
+</body>
+</html>
